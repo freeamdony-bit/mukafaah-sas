@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Slip Mukafaah SAS - TR. 2026/2027 - SDIT ALIA NURUL JIHADI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --tosca-dark: #0f766e;
@@ -15,6 +18,11 @@
       --orange-hover: #c2410c;
       --orange-soft: #fff7ed;
       --orange-border: #fed7aa;
+      --purple-dark: #5b21b6;
+      --purple-main: #7c3aed;
+      --purple-light: #a78bfa;
+      --purple-soft: #f5f3ff;
+      --purple-border: #ddd6fe;
       --bg-page: #f4f7f8;
       --card-bg: #ffffff;
       --text-main: #0f172a;
@@ -193,7 +201,7 @@
     }
 
     .wrapper {
-      max-width: 1080px;
+      max-width: 1100px;
       margin: 0 auto;
     }
 
@@ -289,90 +297,171 @@
     /* Layout Menu + Konten */
     .workspace-grid {
       display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 20px;
+      grid-template-columns: 305px 1fr;
+      gap: 22px;
       align-items: start;
     }
 
+    /* Panel Menu Estetik Aksen Ungu + Bentuk Kapsul/Oval */
     .side-menu-card {
-      background: var(--card-bg);
-      border-radius: 16px;
-      padding: 18px 14px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
-      border: 1px solid var(--line-soft);
+      font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+      background: radial-gradient(circle at top right, rgba(167, 139, 250, 0.22), transparent 52%),
+                  radial-gradient(circle at bottom left, rgba(124, 58, 237, 0.12), transparent 55%),
+                  linear-gradient(180deg, #faf8ff 0%, #ffffff 100%);
+      border-radius: 22px;
+      padding: 18px 14px 20px;
+      box-shadow: 0 12px 28px rgba(91, 33, 182, 0.1);
+      border: 1.5px solid var(--purple-border);
       position: sticky;
       top: 16px;
+      overflow: hidden;
+    }
+
+    .side-menu-card::before {
+      content: "";
+      position: absolute;
+      top: -28px;
+      right: -28px;
+      width: 92px;
+      height: 92px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.1);
+      pointer-events: none;
     }
 
     .side-menu-heading {
+      position: relative;
       font-size: 14px;
       font-weight: 800;
-      color: var(--tosca-dark);
-      padding: 0 8px 10px;
+      color: var(--purple-dark);
+      padding: 4px 10px 12px;
       margin-bottom: 10px;
-      border-bottom: 2px solid var(--tosca-soft);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .side-menu-group-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--text-muted);
-      padding: 8px 10px 4px;
-    }
-
-    .side-nav-btn {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 10px;
-      padding: 9px 11px;
-      margin-bottom: 4px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text-main);
-      cursor: pointer;
+      border-bottom: 1.5px dashed var(--purple-border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      letter-spacing: 0.2px;
+    }
+
+    .menu-badge-pill {
+      background: var(--purple-soft);
+      color: var(--purple-main);
+      border: 1px solid var(--purple-border);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .side-menu-group-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--purple-main);
+      padding: 10px 12px 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .side-menu-group-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--purple-border);
+    }
+
+    .side-nav-btn {
+      position: relative;
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid var(--purple-border);
+      border-radius: 22px;
+      padding: 8px 11px 8px 9px;
+      margin-bottom: 7px;
+      font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #2e1065;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .side-nav-btn:hover {
-      background: var(--tosca-soft);
-      color: var(--tosca-dark);
+      transform: translateX(3px);
+      background: var(--purple-soft);
+      border-color: var(--purple-light);
+      color: var(--purple-dark);
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.12);
     }
 
     .side-nav-btn.active {
-      background: linear-gradient(135deg, #e6faf6, #f0fdfa);
-      border-color: var(--tosca-main);
-      color: var(--tosca-dark);
-      font-weight: 800;
-      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.12);
+      background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple-main) 100%);
+      border-color: var(--purple-dark);
+      color: #ffffff;
+      box-shadow: 0 7px 18px rgba(109, 40, 217, 0.28);
+      transform: translateX(2px);
+    }
+
+    .nav-icon-oval {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 999px;
+      background: var(--purple-soft);
+      color: var(--purple-main);
+      border: 1px solid var(--purple-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13.5px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .side-nav-btn.active .nav-icon-oval {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .nav-btn-label {
+      flex: 1;
+      line-height: 1.28;
     }
 
     .nav-pill-val {
-      background: #f1f5f9;
-      color: var(--text-muted);
-      font-size: 11.5px;
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+      border: 1px solid var(--purple-border);
+      font-size: 11px;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
-    .side-nav-btn.active .nav-pill-val,
     .nav-pill-val.has-val {
       background: var(--orange-soft);
       color: var(--orange-hover);
-      border: 1px solid var(--orange-border);
+      border-color: var(--orange-border);
+    }
+
+    .side-nav-btn.active .nav-pill-val {
+      background: #ffffff;
+      color: var(--purple-dark);
+      border-color: #ffffff;
+    }
+
+    .side-nav-btn.active .nav-pill-val.has-val {
+      background: #ffedd5;
+      color: var(--orange-hover);
+      border-color: #fdba74;
     }
 
     .dashboard-card {
@@ -641,19 +730,21 @@
     }
 
     .btn-step-nav {
-      background: var(--tosca-soft);
-      color: var(--tosca-dark);
-      border: 1.5px solid var(--tosca-border);
-      padding: 10px 15px;
-      border-radius: 10px;
-      font-size: 13.5px;
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+      border: 1.5px solid var(--purple-border);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s;
+      transition: background 0.15s, border-color 0.15s;
     }
 
     .btn-step-nav:hover:not(:disabled) {
-      background: #ccfbf1;
+      background: #ede9fe;
+      border-color: var(--purple-light);
     }
 
     .btn-step-nav:disabled {
@@ -959,11 +1050,12 @@
       .side-menu-card {
         position: static;
         padding: 12px;
+        border-radius: 18px;
       }
       .side-nav-list {
         display: flex;
         flex-wrap: wrap;
-        gap: 6px;
+        gap: 7px;
       }
       .side-menu-group-label {
         width: 100%;
@@ -973,8 +1065,12 @@
         width: auto;
         flex: 1 1 auto;
         margin-bottom: 0;
-        padding: 8px 10px;
-        font-size: 12.5px;
+        padding: 7px 11px 7px 8px;
+        font-size: 12px;
+      }
+      .side-nav-btn:hover,
+      .side-nav-btn.active {
+        transform: none;
       }
     }
 
@@ -1267,46 +1363,54 @@
       </header>
 
       <div class="workspace-grid">
-        <!-- MENU NAVIGASI -->
+        <!-- MENU NAVIGASI BERBENTUK KAPSUL/OVAL + IKON + AKSEN UNGU -->
         <aside class="side-menu-card">
           <div class="side-menu-heading">
-            <span>Menu Pengisian</span>
-            <span style="font-size:11px; color:var(--orange-main);">Klik Tab</span>
+            <span>✦ Navigasi Menu</span>
+            <span class="menu-badge-pill">8 Bagian</span>
           </div>
           <div class="side-nav-list">
             <button type="button" class="side-nav-btn active" data-tab="pane-profil">
-              <span>Data Pegawai &amp; Rekening</span>
+              <span class="nav-icon-oval">👤</span>
+              <span class="nav-btn-label">Data Pegawai &amp; Rekening</span>
               <span class="nav-pill-val" id="navPillProfil">1–4</span>
             </button>
 
-            <div class="side-menu-group-label">Rincian Beban Kerja SAS</div>
+            <div class="side-menu-group-label">Beban Kerja SAS</div>
 
             <button type="button" class="side-nav-btn" data-tab="pane-soal">
-              <span>Membuat soal sebanyak</span>
+              <span class="nav-icon-oval">📝</span>
+              <span class="nav-btn-label">Membuat soal sebanyak</span>
               <span class="nav-pill-val" id="navPillSoal">0</span>
             </button>
             <button type="button" class="side-nav-btn" data-tab="pane-koreksi">
-              <span>Mengoreksi soal sebanyak (siswa)</span>
+              <span class="nav-icon-oval">✅</span>
+              <span class="nav-btn-label">Mengoreksi soal sebanyak (siswa)</span>
               <span class="nav-pill-val" id="navPillKoreksi">0</span>
             </button>
             <button type="button" class="side-nav-btn" data-tab="pane-praktek">
-              <span>Mengawas praktek sebanyak (siswa)</span>
+              <span class="nav-icon-oval">🧪</span>
+              <span class="nav-btn-label">Mengawas praktek sebanyak (siswa)</span>
               <span class="nav-pill-val" id="navPillPraktek">0</span>
             </button>
             <button type="button" class="side-nav-btn" data-tab="pane-ruang">
-              <span>Mengawas ruangan sebanyak</span>
+              <span class="nav-icon-oval">🏫</span>
+              <span class="nav-btn-label">Mengawas ruangan sebanyak</span>
               <span class="nav-pill-val" id="navPillRuang">0</span>
             </button>
             <button type="button" class="side-nav-btn" data-tab="pane-raport">
-              <span>Mengisi raport sebanyak (siswa)</span>
+              <span class="nav-icon-oval">📘</span>
+              <span class="nav-btn-label">Mengisi raport sebanyak (siswa)</span>
               <span class="nav-pill-val" id="navPillRaport">0</span>
             </button>
             <button type="button" class="side-nav-btn" data-tab="pane-kkg">
-              <span>Editing soal dan Packing (rombel) — Khusus KKG</span>
+              <span class="nav-icon-oval">📦</span>
+              <span class="nav-btn-label">Editing soal dan Packing (rombel) — Khusus KKG</span>
               <span class="nav-pill-val" id="navPillKkg">0</span>
             </button>
             <button type="button" class="side-nav-btn" data-tab="pane-pendamping">
-              <span>Guru Pendamping</span>
+              <span class="nav-icon-oval">🤝</span>
+              <span class="nav-btn-label">Guru Pendamping</span>
               <span class="nav-pill-val" id="navPillPendamping">0</span>
             </button>
           </div>
@@ -1544,7 +1648,7 @@
             <!-- NAVIGASI LANGKAH & TOMBOL HITUNG -->
             <div class="footer-action-bar">
               <button type="button" class="btn-step-nav" id="btnPrevTab">← Menu Sebelumnya</button>
-              <span style="font-size:13px; color:var(--text-muted); font-weight:600;" id="stepIndicatorText">
+              <span style="font-size:13px; color:var(--purple-dark); font-weight:700;" id="stepIndicatorText">
                 Langkah 1 dari 8
               </span>
               <button type="button" class="btn-step-nav" id="btnNextTab">Menu Berikutnya →</button>
