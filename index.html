@@ -294,7 +294,6 @@
       color: #ccfbf1;
     }
 
-    /* Layout Menu + Konten */
     .workspace-grid {
       display: grid;
       grid-template-columns: 305px 1fr;
@@ -302,7 +301,6 @@
       align-items: start;
     }
 
-    /* Panel Menu Estetik Aksen Ungu + Bentuk Kapsul/Oval */
     .side-menu-card {
       font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
       background: radial-gradient(circle at top right, rgba(167, 139, 250, 0.22), transparent 52%),
@@ -752,10 +750,25 @@
       cursor: not-allowed;
     }
 
+    .final-submit-box {
+      margin-top: 20px;
+      padding: 18px;
+      background: var(--tosca-soft);
+      border: 1.5px solid var(--tosca-border);
+      border-radius: 14px;
+    }
+
+    .final-submit-note {
+      font-size: 13.5px;
+      color: var(--tosca-dark);
+      font-weight: 600;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
     .btn-group {
       display: flex;
       gap: 14px;
-      margin-top: 20px;
     }
 
     .btn-submit {
@@ -779,7 +792,7 @@
 
     .btn-reset {
       flex: 1;
-      background: var(--tosca-soft);
+      background: #ffffff;
       color: var(--tosca-dark);
       border: 1.5px solid var(--tosca-border);
       padding: 14px 18px;
@@ -1363,7 +1376,6 @@
       </header>
 
       <div class="workspace-grid">
-        <!-- MENU NAVIGASI BERBENTUK KAPSUL/OVAL + IKON + AKSEN UNGU -->
         <aside class="side-menu-card">
           <div class="side-menu-heading">
             <span>✦ Navigasi Menu</span>
@@ -1416,7 +1428,6 @@
           </div>
         </aside>
 
-        <!-- AREA KONTEN MENU -->
         <main class="dashboard-card">
           <div class="form-input-area">
             <!-- TAB 0: DATA PEGAWAI & REKENING -->
@@ -1628,7 +1639,7 @@
               </div>
             </div>
 
-            <!-- TAB 7: 11. GURU PENDAMPING -->
+            <!-- TAB 7 (MENU TERAKHIR): 11. GURU PENDAMPING + TOMBOL REKAP -->
             <div class="menu-pane" id="pane-pendamping">
               <div class="task-card">
                 <div class="task-card-header">
@@ -1643,20 +1654,25 @@
                   <div><strong>Total Guru Pendamping:</strong> <span id="totalGuruPendampingText">0</span></div>
                 </div>
               </div>
+
+              <div class="final-submit-box">
+                <div class="final-submit-note">
+                  Seluruh bagian pengisian telah sampai pada menu terakhir. Silakan hitung rekap untuk meninjau slip dan mengirimkannya ke Bendahara.
+                </div>
+                <div class="btn-group">
+                  <button type="button" class="btn-submit" id="btnHitung">Hitung &amp; Tampilkan Rekap</button>
+                  <button type="button" class="btn-reset" id="btnReset">Reset Form</button>
+                </div>
+              </div>
             </div>
 
-            <!-- NAVIGASI LANGKAH & TOMBOL HITUNG -->
+            <!-- NAVIGASI LANGKAH -->
             <div class="footer-action-bar">
               <button type="button" class="btn-step-nav" id="btnPrevTab">← Menu Sebelumnya</button>
               <span style="font-size:13px; color:var(--purple-dark); font-weight:700;" id="stepIndicatorText">
                 Langkah 1 dari 8
               </span>
               <button type="button" class="btn-step-nav" id="btnNextTab">Menu Berikutnya →</button>
-            </div>
-
-            <div class="btn-group">
-              <button type="button" class="btn-submit" id="btnHitung">Hitung &amp; Tampilkan Rekap</button>
-              <button type="button" class="btn-reset" id="btnReset">Reset Form</button>
             </div>
           </div>
 
