@@ -1056,11 +1056,17 @@
       display: none;
     }
 
+    /* Di layar HP / tablet: Form di atas, Menu di bawah */
     @media (max-width: 900px) {
       .workspace-grid {
         grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .dashboard-card {
+        order: 1;
       }
       .side-menu-card {
+        order: 2;
         position: static;
         padding: 12px;
         border-radius: 18px;
@@ -1068,7 +1074,7 @@
       .side-nav-list {
         display: flex;
         flex-wrap: wrap;
-        gap: 7px;
+        gap: 6px;
       }
       .side-menu-group-label {
         width: 100%;
@@ -1078,7 +1084,14 @@
         width: auto;
         flex: 1 1 auto;
         margin-bottom: 0;
-        padding: 7px 11px 7px 8px;
+        padding: 6px 10px 6px 7px;
+        font-size: 11.8px;
+        gap: 6px;
+      }
+      .nav-icon-oval {
+        width: 24px;
+        height: 24px;
+        min-width: 24px;
         font-size: 12px;
       }
       .side-nav-btn:hover,
