@@ -502,6 +502,7 @@
 
     .field {
       margin-bottom: 18px;
+      position: relative;
     }
 
     label.field-label {
@@ -534,6 +535,109 @@
       outline: none;
       border-color: var(--tosca-main);
       box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+    }
+
+    /* Searchable Dropdown Nama Guru */
+    .combo-box {
+      position: relative;
+    }
+
+    .combo-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .combo-input-wrap input[type="text"] {
+      padding-right: 42px;
+    }
+
+    .combo-toggle-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 8px;
+      background: var(--tosca-soft);
+      color: var(--tosca-dark);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .combo-toggle-btn:hover {
+      background: #ccfbf1;
+    }
+
+    .combo-dropdown-list {
+      display: none;
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 0;
+      right: 0;
+      max-height: 250px;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1.5px solid var(--tosca-main);
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+      z-index: 40;
+      padding: 6px;
+    }
+
+    .combo-dropdown-list.open {
+      display: block;
+    }
+
+    .combo-option {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-main);
+      transition: background 0.12s;
+    }
+
+    .combo-option:hover,
+    .combo-option.highlighted {
+      background: var(--tosca-soft);
+      color: var(--tosca-dark);
+    }
+
+    .combo-opt-name {
+      font-weight: 700;
+    }
+
+    .combo-opt-role {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+      border: 1px solid var(--purple-border);
+      white-space: nowrap;
+    }
+
+    .combo-empty {
+      padding: 12px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--text-muted);
     }
 
     .grid-2 {
@@ -1056,7 +1160,6 @@
       display: none;
     }
 
-    /* Di layar HP / tablet: Form di atas, Menu di bawah */
     @media (max-width: 900px) {
       .workspace-grid {
         grid-template-columns: 1fr;
@@ -1452,7 +1555,24 @@
 
               <div class="field">
                 <label class="field-label" for="nama">1. Nama</label>
-                <input type="text" id="nama" placeholder="Tulis nama anda" />
+                <div class="combo-box" id="namaComboBox">
+                  <div class="combo-input-wrap">
+                    <input
+                      type="text"
+                      id="nama"
+                      autocomplete="off"
+                      placeholder="Ketik untuk mencari nama atau klik panah daftar..."
+                    />
+                    <button
+                      type="button"
+                      class="combo-toggle-btn"
+                      id="btnToggleNamaList"
+                      aria-label="Tampilkan daftar nama guru"
+                      title="Tampilkan daftar nama guru"
+                    >▼</button>
+                  </div>
+                  <div class="combo-dropdown-list" id="namaDropdownList"></div>
+                </div>
               </div>
 
               <div class="field">
@@ -1775,6 +1895,52 @@
       guru_pendamping: 150000
     };
 
+    const DATA_GURU = [
+      { nama: "Upik Butsiani, S.Psi", jabatan: "Walas 1A" },
+      { nama: "Asri Apriani, S.Pd", jabatan: "Walas 1B" },
+      { nama: "Dini Suciati, S.Pd", jabatan: "Walas 1C" },
+      { nama: "Umi Sri Hartini, A. Md", jabatan: "Walas 1D" },
+      { nama: "Siti Halimatussadiah, S.Pd. SD", jabatan: "Walas 1E" },
+      { nama: "Dian Novitri, S.Pd", jabatan: "Walas 2A" },
+      { nama: "Melita Suparno, S.Pd", jabatan: "Walas 2B" },
+      { nama: "Eliana Handayani, S.Pd", jabatan: "Walas 2C" },
+      { nama: "Zulfah Mustajib, S.H.I", jabatan: "Walas 2D" },
+      { nama: "Masayu Wihartanti, S.E", jabatan: "Walas 3A" },
+      { nama: "Levi Ajora, S.Pd.I", jabatan: "Walas 3B" },
+      { nama: "Yuka Maysari, S.Pd", jabatan: "Walas 3C" },
+      { nama: "Masnatul Wulandari, S.E.I", jabatan: "Walas 3D" },
+      { nama: "Arifuddin Fadlillah, S.Pd", jabatan: "Walas 4A" },
+      { nama: "Abdul Rohman, S.Pd", jabatan: "Walas 4B" },
+      { nama: "Hanifah, S.Pd", jabatan: "Walas 4C" },
+      { nama: "N. Nanay Majenar, S.Pd", jabatan: "Walas 4D" },
+      { nama: "Rifki Fauzi, S.Pd", jabatan: "Walas 5A" },
+      { nama: "M. Ghazi Muwaffak, S. Ag", jabatan: "Walas 5B" },
+      { nama: "Nurhayati, S.Pd.I", jabatan: "Walas 5C" },
+      { nama: "Dewi Wendawati, S.Pd. SD", jabatan: "Walas 5D" },
+      { nama: "Choirul Fauzi Syafi'I, S.Pd", jabatan: "Walas 6A" },
+      { nama: "Andriyansyah, M. Pd", jabatan: "Walas 6B" },
+      { nama: "Zulfa Hanum Fildzah, S.Pd", jabatan: "Walas 6C" },
+      { nama: "Tatik Lukiarti, S.Pd", jabatan: "Walas 6D" },
+      { nama: "Muhammad Rasyid, S.Pd", jabatan: "Guru Bidang" },
+      { nama: "Endang Wijaya, S.Pd", jabatan: "Guru Bidang" },
+      { nama: "Deraya Mustika Ningrum, S.S", jabatan: "Guru Bidang" },
+      { nama: "Riandy Julfriamdony, S. Kom", jabatan: "Guru Bidang" },
+      { nama: "Julfikri Marawis", jabatan: "Guru Bidang" },
+      { nama: "M. Akmal Rafiqi, S.Pd", jabatan: "Guru Bidang" },
+      { nama: "Muhammad Sandy, S.Pd", jabatan: "Guru Bidang" },
+      { nama: "Romadhoni, S.Pd", jabatan: "Guru Bidang" },
+      { nama: "Fahad Alhazmi, BA", jabatan: "Guru Bidang" },
+      { nama: "M. Farrel Putra Fernandy", jabatan: "Guru Bidang" },
+      { nama: "Mahdi", jabatan: "Guru Bidang" },
+      { nama: "Ani Nurhalijah", jabatan: "Pendamping 1A" },
+      { nama: "Nur Alifah", jabatan: "Pendamping 1B" },
+      { nama: "Indah Nurfitriyani", jabatan: "Pendamping 1C" },
+      { nama: "Andini Ardiansari", jabatan: "Pendamping 2A" },
+      { nama: "Fina Febrianti", jabatan: "Pendamping 2B" },
+      { nama: "Afifah Dewi Kumalasari", jabatan: "Pendamping 3A" },
+      { nama: "Ghaitsa Aulia Fajrin", jabatan: "Pendamping 3B" }
+    ];
+
     const TAB_ORDER = [
       "pane-profil",
       "pane-soal",
@@ -1896,6 +2062,93 @@
       if (prevBtn) prevBtn.disabled = idx <= 0;
       if (nextBtn) nextBtn.disabled = idx >= TAB_ORDER.length - 1;
       if (stepText) stepText.textContent = `Langkah ${idx + 1} dari ${TAB_ORDER.length}`;
+    }
+
+    function setupNamaDropdown() {
+      const inputNama = document.getElementById("nama");
+      const dropdown = document.getElementById("namaDropdownList");
+      const toggleBtn = document.getElementById("btnToggleNamaList");
+      const jabatanSelect = document.getElementById("jabatan");
+
+      function bukaDropdown() {
+        renderOpsiNama(inputNama.value);
+        dropdown.classList.add("open");
+      }
+
+      function tutupDropdown() {
+        dropdown.classList.remove("open");
+      }
+
+      function terapkanJabatanOtomatis(jabatanPdf) {
+        if (!jabatanSelect || !jabatanPdf) return;
+        const lower = jabatanPdf.toLowerCase();
+        if (lower.startsWith("walas")) {
+          jabatanSelect.value = "Walikelas";
+        } else if (lower.startsWith("guru bidang")) {
+          jabatanSelect.value = "Guru Bidang";
+        }
+      }
+
+      function renderOpsiNama(keyword) {
+        const q = (keyword || "").trim().toLowerCase();
+        const matches = DATA_GURU.filter(
+          (g) =>
+            g.nama.toLowerCase().includes(q) ||
+            g.jabatan.toLowerCase().includes(q)
+        );
+
+        if (matches.length === 0) {
+          dropdown.innerHTML = `
+            <div class="combo-empty">
+              Tidak ada nama cocok di daftar. Nama yang Anda ketik tetap bisa dipakai.
+            </div>
+          `;
+          return;
+        }
+
+        dropdown.innerHTML = matches
+          .map(
+            (g) => `
+            <button type="button" class="combo-option" data-nama="${g.nama.replace(/"/g, "&quot;")}" data-jabatan="${g.jabatan.replace(/"/g, "&quot;")}">
+              <span class="combo-opt-name">${g.nama}</span>
+              <span class="combo-opt-role">${g.jabatan}</span>
+            </button>
+          `
+          )
+          .join("");
+
+        dropdown.querySelectorAll(".combo-option").forEach((opt) => {
+          opt.addEventListener("click", () => {
+            const terpilihNama = opt.getAttribute("data-nama") || "";
+            const terpilihJabatan = opt.getAttribute("data-jabatan") || "";
+            inputNama.value = terpilihNama;
+            terapkanJabatanOtomatis(terpilihJabatan);
+            tutupDropdown();
+          });
+        });
+      }
+
+      inputNama.addEventListener("focus", bukaDropdown);
+      inputNama.addEventListener("input", () => {
+        renderOpsiNama(inputNama.value);
+        dropdown.classList.add("open");
+      });
+
+      toggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (dropdown.classList.contains("open")) {
+          tutupDropdown();
+        } else {
+          bukaDropdown();
+          inputNama.focus();
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!document.getElementById("namaComboBox").contains(e.target)) {
+          tutupDropdown();
+        }
+      });
     }
 
     function formatRupiah(angka) {
@@ -2314,6 +2567,7 @@
     }
 
     renderFormInteraktif();
+    setupNamaDropdown();
     pilihTab("pane-profil");
 
     document.querySelectorAll(".side-nav-btn").forEach((btn) => {
