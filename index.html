@@ -537,7 +537,6 @@
       box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
     }
 
-    /* Searchable Dropdown Nama Guru */
     .combo-box {
       position: relative;
     }
@@ -687,17 +686,13 @@
       line-height: 1.5;
     }
 
-    .soal-split-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 16px;
-    }
-
-    .soal-subpanel {
+    /* Step 1: Pilih Kelas dulu -> Step 2: Centang Mapel per Kelas */
+    .kelas-selector-box {
       background: #ffffff;
       border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 12px;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
     }
 
     .soal-subpanel-title {
@@ -707,6 +702,66 @@
       margin-bottom: 10px;
       padding-bottom: 6px;
       border-bottom: 1px solid var(--line-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kelas-top-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 9px;
+    }
+
+    .per-kelas-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .kelas-mapel-card {
+      background: #ffffff;
+      border: 1.5px solid var(--tosca-border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+
+    .kelas-mapel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .kelas-mapel-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--purple-dark);
+    }
+
+    .kelas-mapel-count {
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+      border: 1px solid var(--purple-border);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .empty-kelas-hint {
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--text-muted);
     }
 
     .mini-table-wrap {
@@ -777,21 +832,16 @@
       border-radius: 10px;
       padding: 10px 14px;
       font-size: 13.5px;
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 10px 16px;
+      display: flex;
+      justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 16px;
     }
 
     .choice-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 9px;
-    }
-
-    .kelas-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 9px;
     }
 
@@ -1203,13 +1253,6 @@
       }
     }
 
-    @media (max-width: 760px) {
-      .soal-split-grid,
-      .mapel-info-bar {
-        grid-template-columns: 1fr;
-      }
-    }
-
     @media (max-width: 680px) {
       body {
         padding: 14px 10px 32px;
@@ -1249,7 +1292,8 @@
       .sub-table {
         font-size: 12.5px;
       }
-      .choice-grid {
+      .choice-grid,
+      .kelas-top-grid {
         grid-template-columns: 1fr 1fr;
       }
       .btn-masuk,
@@ -1601,7 +1645,7 @@
               </div>
             </div>
 
-            <!-- TAB 1: 5. MEMBUAT SOAL -->
+            <!-- TAB 1: 5. MEMBUAT SOAL (PILIH KELAS DULU -> CENTANG MAPEL PER KELAS) -->
             <div class="menu-pane" id="pane-soal">
               <div class="task-card">
                 <div class="task-card-header">
@@ -1609,21 +1653,29 @@
                   <span class="task-badge-total" id="badgeBuatSoal">Sebanyak: 0</span>
                 </div>
                 <div class="task-note">
-                  Centang <strong>Mapel</strong> dan <strong>Kelas</strong> yang dibuatkan naskah soal SAS-nya (contoh: centang <strong>PKN</strong> serta <strong>Kelas 5</strong> dan <strong>Kelas 6</strong> jika membuat soal PKN untuk kelas 5 dan 6).
+                  <strong>Langkah 1:</strong> Centang <strong>Kelas</strong> yang dibuatkan naskah soalnya (misalnya <strong>Kelas 5</strong> dan <strong>Kelas 6</strong>).<br />
+                  <strong>Langkah 2:</strong> Pada kotak masing-masing kelas yang muncul di bawah, centang <strong>Mapel</strong> sesuai yang benar-benar dibuatkan soalnya di kelas tersebut.
                 </div>
-                <div class="soal-split-grid">
-                  <div class="soal-subpanel">
-                    <div class="soal-subpanel-title">Pilihan Mapel</div>
-                    <div class="choice-grid" id="mapelGrid"></div>
+
+                <div class="kelas-selector-box">
+                  <div class="soal-subpanel-title">
+                    <span>Langkah 1 — Pilih Kelas</span>
+                    <span style="font-size:12px; color:var(--text-muted); font-weight:600;">Bisa pilih lebih dari 1 kelas</span>
                   </div>
-                  <div class="soal-subpanel">
-                    <div class="soal-subpanel-title">Pilihan Kelas</div>
-                    <div class="kelas-grid" id="kelasSoalGrid"></div>
+                  <div class="kelas-top-grid" id="kelasSoalGrid"></div>
+                </div>
+
+                <div class="soal-subpanel-title" style="margin-top:4px;">
+                  <span>Langkah 2 — Centang Mapel per Kelas Terpilih</span>
+                </div>
+                <div class="per-kelas-container" id="perKelasMapelContainer">
+                  <div class="empty-kelas-hint">
+                    Silakan centang minimal satu <strong>Kelas</strong> di atas untuk memunculkan pilihan mapel per kelas.
                   </div>
                 </div>
+
                 <div class="mapel-info-bar">
-                  <div><strong>Jenis Mapel:</strong> <span id="jenisMapelText">-</span></div>
-                  <div><strong>Kelas:</strong> <span id="kelasSoalText">-</span></div>
+                  <div><strong>Rincian:</strong> <span id="rincianBuatSoalText">-</span></div>
                   <div><strong>Sebanyak:</strong> <span id="totalBuatSoalText">0</span></div>
                 </div>
               </div>
@@ -1766,7 +1818,7 @@
                   Setiap pilihan KKG yang dicentang bernilai <strong>1</strong>; jika tidak dipilih maka bernilai <strong>0</strong>.
                 </div>
                 <div class="choice-grid" id="kkgGrid"></div>
-                <div class="mapel-info-bar" style="grid-template-columns:1fr;">
+                <div class="mapel-info-bar">
                   <div><strong>Total Editing dan Packing:</strong> <span id="totalEditPackingText">0</span></div>
                 </div>
               </div>
@@ -1783,7 +1835,7 @@
                   Setiap pilihan Pendamping yang dicentang bernilai <strong>1</strong>; jika tidak dipilih maka bernilai <strong>0</strong>.
                 </div>
                 <div class="choice-grid" id="pendampingGrid"></div>
-                <div class="mapel-info-bar" style="grid-template-columns:1fr;">
+                <div class="mapel-info-bar">
                   <div><strong>Total Guru Pendamping:</strong> <span id="totalGuruPendampingText">0</span></div>
                 </div>
               </div>
@@ -2022,6 +2074,12 @@
       "Pendamping 3B"
     ];
 
+    // Menyimpan mapel terpilih per kelas: { "Kelas 5": Set(["FIQH", "SHOROF", "PKN"]), ... }
+    const soalPerKelasState = {};
+    KELAS_SOAL_LIST.forEach((k) => {
+      soalPerKelasState[k] = new Set();
+    });
+
     let dataSiapKirim = null;
     let sudahTerkirim = false;
     let currentTabId = "pane-profil";
@@ -2162,15 +2220,82 @@
       return `${arr.slice(0, -1).join(", ")} dan ${arr[arr.length - 1]}`;
     }
 
-    function renderFormInteraktif() {
-      const mapelGrid = document.getElementById("mapelGrid");
-      mapelGrid.innerHTML = MAPEL_LIST.map((m, idx) => `
-        <label class="choice-item" id="lblMapel_${idx}">
-          <input type="checkbox" class="chk-input mapel-chk" data-mapel="${m}" />
-          <span>${idx + 1}. ${m}</span>
-        </label>
-      `).join("");
+    function renderKartuMapelPerKelas() {
+      const container = document.getElementById("perKelasMapelContainer");
+      const kelasTerpilih = [];
+      document.querySelectorAll(".kelas-soal-chk:checked").forEach((chk) => {
+        kelasTerpilih.push(chk.getAttribute("data-kelas"));
+      });
 
+      if (kelasTerpilih.length === 0) {
+        container.innerHTML = `
+          <div class="empty-kelas-hint">
+            Silakan centang minimal satu <strong>Kelas</strong> di atas untuk memunculkan pilihan mapel per kelas.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = kelasTerpilih
+        .map((kelas) => {
+          const setMapel = soalPerKelasState[kelas] || new Set();
+          const jumlahMapelKelas = setMapel.size;
+
+          const mapelItemsHtml = MAPEL_LIST.map((m, mIdx) => {
+            const checked = setMapel.has(m);
+            return `
+              <label class="choice-item ${checked ? "checked" : ""}">
+                <input
+                  type="checkbox"
+                  class="chk-input soal-kelas-mapel-chk"
+                  data-kelas="${kelas}"
+                  data-mapel="${m}"
+                  ${checked ? "checked" : ""}
+                />
+                <span>${mIdx + 1}. ${m}</span>
+              </label>
+            `;
+          }).join("");
+
+          return `
+            <div class="kelas-mapel-card">
+              <div class="kelas-mapel-header">
+                <span class="kelas-mapel-title">📘 ${kelas}</span>
+                <span class="kelas-mapel-count">${jumlahMapelKelas} Mapel dipilih</span>
+              </div>
+              <div class="choice-grid">${mapelItemsHtml}</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      container.querySelectorAll(".soal-kelas-mapel-chk").forEach((chk) => {
+        chk.addEventListener("change", () => {
+          const kelas = chk.getAttribute("data-kelas");
+          const mapel = chk.getAttribute("data-mapel");
+          if (!soalPerKelasState[kelas]) soalPerKelasState[kelas] = new Set();
+
+          if (chk.checked) {
+            soalPerKelasState[kelas].add(mapel);
+          } else {
+            soalPerKelasState[kelas].delete(mapel);
+          }
+
+          const lbl = chk.closest(".choice-item");
+          if (lbl) lbl.classList.toggle("checked", chk.checked);
+
+          const card = chk.closest(".kelas-mapel-card");
+          if (card) {
+            const badge = card.querySelector(".kelas-mapel-count");
+            if (badge) badge.textContent = `${soalPerKelasState[kelas].size} Mapel dipilih`;
+          }
+
+          updateRingkasanBeban();
+        });
+      });
+    }
+
+    function renderFormInteraktif() {
       const kelasSoalGrid = document.getElementById("kelasSoalGrid");
       kelasSoalGrid.innerHTML = KELAS_SOAL_LIST.map((k, idx) => `
         <label class="choice-item" id="lblKelasSoal_${idx}">
@@ -2178,6 +2303,18 @@
           <span>${k}</span>
         </label>
       `).join("");
+
+      document.querySelectorAll(".kelas-soal-chk").forEach((chk, idx) => {
+        chk.addEventListener("change", () => {
+          const kelas = chk.getAttribute("data-kelas");
+          document.getElementById(`lblKelasSoal_${idx}`).classList.toggle("checked", chk.checked);
+          if (!chk.checked && soalPerKelasState[kelas]) {
+            soalPerKelasState[kelas].clear();
+          }
+          renderKartuMapelPerKelas();
+          updateRingkasanBeban();
+        });
+      });
 
       ["koreksi", "praktek"].forEach((prefix) => {
         const tbody = document.getElementById(prefix === "koreksi" ? "tbodyKoreksi" : "tbodyPraktek");
@@ -2224,20 +2361,6 @@
           <span>${item}</span>
         </label>
       `).join("");
-
-      document.querySelectorAll(".mapel-chk").forEach((chk, idx) => {
-        chk.addEventListener("change", () => {
-          document.getElementById(`lblMapel_${idx}`).classList.toggle("checked", chk.checked);
-          updateRingkasanBeban();
-        });
-      });
-
-      document.querySelectorAll(".kelas-soal-chk").forEach((chk, idx) => {
-        chk.addEventListener("change", () => {
-          document.getElementById(`lblKelasSoal_${idx}`).classList.toggle("checked", chk.checked);
-          updateRingkasanBeban();
-        });
-      });
 
       ["koreksi", "praktek"].forEach((prefix) => {
         document.querySelectorAll(`.${prefix}-chk`).forEach((chk) => {
@@ -2298,20 +2421,23 @@
     }
 
     function ambilNilaiBeban() {
-      const mapelTerpilih = [];
-      document.querySelectorAll(".mapel-chk:checked").forEach((chk) => {
-        mapelTerpilih.push(chk.getAttribute("data-mapel"));
-      });
-
       const kelasSoalTerpilih = [];
       document.querySelectorAll(".kelas-soal-chk:checked").forEach((chk) => {
         kelasSoalTerpilih.push(chk.getAttribute("data-kelas"));
       });
 
-      const buatSoal =
-        mapelTerpilih.length > 0 && kelasSoalTerpilih.length > 0
-          ? mapelTerpilih.length * kelasSoalTerpilih.length
-          : 0;
+      let buatSoal = 0;
+      const ringkasanPerKelas = [];
+
+      kelasSoalTerpilih.forEach((kelas) => {
+        const listMapel = Array.from(soalPerKelasState[kelas] || []);
+        buatSoal += listMapel.length;
+        if (listMapel.length > 0) {
+          ringkasanPerKelas.push(`${kelas}: ${listMapel.join(", ")}`);
+        } else {
+          ringkasanPerKelas.push(`${kelas}: -`);
+        }
+      });
 
       const koreksiSoal = hitungRombelKali("koreksi");
       const awasPraktek = hitungRombelKali("praktek");
@@ -2344,8 +2470,7 @@
 
       return {
         buatSoal,
-        mapelTerpilih,
-        kelasSoalTerpilih,
+        ringkasanPerKelas,
         koreksiSoal,
         awasPraktek,
         awasRuang,
@@ -2368,8 +2493,8 @@
       const b = ambilNilaiBeban();
 
       document.getElementById("badgeBuatSoal").textContent = `Sebanyak: ${b.buatSoal}`;
-      document.getElementById("jenisMapelText").textContent = gabungTeksDaftar(b.mapelTerpilih);
-      document.getElementById("kelasSoalText").textContent = gabungTeksDaftar(b.kelasSoalTerpilih);
+      document.getElementById("rincianBuatSoalText").textContent =
+        b.ringkasanPerKelas.length > 0 ? b.ringkasanPerKelas.join(" | ") : "-";
       document.getElementById("totalBuatSoalText").textContent = b.buatSoal;
       setPillValue("navPillSoal", b.buatSoal);
 
@@ -2456,9 +2581,10 @@
 
       const b = ambilNilaiBeban();
 
+      const aktifRincianKelas = b.ringkasanPerKelas.filter((item) => !item.endsWith(": -"));
       const detailSoal =
-        b.mapelTerpilih.length > 0 && b.kelasSoalTerpilih.length > 0
-          ? `Pembuat Soal (${gabungTeksDaftar(b.mapelTerpilih)} - ${gabungTeksDaftar(b.kelasSoalTerpilih)})`
+        aktifRincianKelas.length > 0
+          ? `Pembuat Soal (${aktifRincianKelas.join("; ")})`
           : "Pembuat Soal";
 
       const items = [
@@ -2546,6 +2672,9 @@
         document.getElementById(id).value = "";
       });
       document.getElementById("jabatan").value = "";
+      KELAS_SOAL_LIST.forEach((k) => {
+        if (soalPerKelasState[k]) soalPerKelasState[k].clear();
+      });
       document.querySelectorAll("input[type='checkbox']").forEach((chk) => {
         chk.checked = false;
       });
@@ -2556,6 +2685,7 @@
         inp.value = 1;
       });
       document.getElementById("awas_ruang").value = "0";
+      renderKartuMapelPerKelas();
       updateRingkasanBeban();
       pilihTab("pane-profil");
 
